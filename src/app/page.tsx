@@ -1,6 +1,20 @@
 import Link from 'next/link';
 
-const apps = [
+const apps: {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  tags: string[];
+  color: string;
+  icon: string;
+  appStoreUrl: string | null;
+  websiteUrl: string | null;
+  privacyUrl: string;
+  supportUrl: string | null;
+  status: 'available' | 'coming-soon';
+  images: { url: string; alt: string }[];
+}[] = [
   {
     id: 'random-qr',
     title: 'ランダムQRコード生成',
@@ -12,6 +26,7 @@ const apps = [
     appStoreUrl: 'https://apps.apple.com/cr/app/ランダムqrコード生成/id6743641682',
     websiteUrl: null,
     privacyUrl: '/privacy-random-qr-gen',
+    supportUrl: null,
     status: 'available',
     images: [
       { url: '/qr-generator-screenshot1.PNG', alt: 'QRコード生成画面' },
@@ -29,12 +44,28 @@ const apps = [
     appStoreUrl: 'https://apps.apple.com/us/app/memorialy/id6760036241',
     websiteUrl: 'https://memorialy.jp/',
     privacyUrl: '/privacy-memorialy',
+    supportUrl: null,
     status: 'available',
     images: [
       { url: 'https://memorialy.jp/web/app_screen/IMG_5372.png', alt: 'Memorialy スクリーンショット1' },
       { url: 'https://memorialy.jp/web/app_screen/IMG_5374.png', alt: 'Memorialy スクリーンショット2' },
       { url: 'https://memorialy.jp/web/app_screen/IMG_5376.png', alt: 'Memorialy スクリーンショット3' },
     ],
+  },
+  {
+    id: 'dopamine-timer',
+    title: 'ドーパミンタイマー',
+    subtitle: 'Dopamine Timer',
+    description: '残り時間が目で見て分かる集中タイマー。10%ごとのごほうびと最後のお祝いで、集中を最後まで続けられます。テーマは全8種類。',
+    tags: ['iOS', 'タイマー', '集中'],
+    color: 'from-fuchsia-600 to-pink-500',
+    icon: '◔',
+    appStoreUrl: null,
+    websiteUrl: null,
+    privacyUrl: '/privacy-dopamine-timer',
+    supportUrl: '/support-dopamine-timer',
+    status: 'coming-soon',
+    images: [],
   },
 ];
 
@@ -132,6 +163,14 @@ export default function Home() {
                     >
                       公式サイト
                     </a>
+                  )}
+                  {app.supportUrl && (
+                    <Link
+                      href={app.supportUrl}
+                      className="text-xs text-gray-500 hover:text-gray-300 transition-colors"
+                    >
+                      サポート
+                    </Link>
                   )}
                   <Link
                     href={app.privacyUrl}
