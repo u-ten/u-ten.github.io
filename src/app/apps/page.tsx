@@ -21,6 +21,7 @@ interface AppInfo {
   color: string;
   icon: string;
   privacyUrl: string;
+  supportUrl?: string;
   status: 'available' | 'coming-soon';
 }
 
@@ -72,6 +73,28 @@ const apps: AppInfo[] = [
     icon: '◈',
     privacyUrl: '/privacy-memorialy',
     status: 'available',
+  },
+  {
+    id: 'dopamine-timer',
+    title: 'ドーパミンタイマー',
+    subtitle: 'Dopamine Timer',
+    description: '残り時間が目で見て分かる集中タイマーのiOSアプリです。時間が減っていく様子をテーマごとの演出で表示し、10%進むごとに小さなごほうび、最後には大きなお祝いが流れます。',
+    details: [
+      '5・15・25分のプリセット、または1〜60分の好きな時間でスタート',
+      '全8テーマ（オーロラは無料、ほかの7テーマは買い切り¥600で解放）',
+      '有料テーマは購入前に10秒間無料で体験可能',
+      'ロック中も終了を通知でお知らせ（許可制）',
+      'アカウント登録・広告なし、データはデバイス内に保存',
+    ],
+    images: [],
+    appStoreUrl: null,
+    websiteUrl: null,
+    technologies: ['Flutter', 'iOS', 'タイマー'],
+    color: 'from-fuchsia-600 to-pink-500',
+    icon: '◔',
+    privacyUrl: '/privacy-dopamine-timer',
+    supportUrl: '/support-dopamine-timer',
+    status: 'coming-soon',
   },
 ];
 
@@ -188,6 +211,14 @@ export default function Apps() {
                       >
                         公式サイト
                       </a>
+                    )}
+                    {app.supportUrl && (
+                      <Link
+                        href={app.supportUrl}
+                        className="text-sm text-gray-500 hover:text-gray-300 transition-colors"
+                      >
+                        サポート
+                      </Link>
                     )}
                     <Link
                       href={app.privacyUrl}
